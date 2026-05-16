@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlyTicket | My Boarding Passes</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        .profile-hero {
+            background-image: linear-gradient(rgba(15, 23, 42, 0.7), rgba(15, 23, 42, 0.7)), url('images/plane-window.png'); 
+            background-size: cover;
+            background-position: center;
+            padding: 100px 0;
+            text-align: center;
+            color: white;
+            margin-bottom: -50px;
+        }
+
+        .profile-hero h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin: 0;
+            letter-spacing: -1px;
+            text-transform: none !important;
+        }
+
+        .tickets-wrapper {
+            max-width: 1000px;
+            margin: 0 auto 5rem auto;
+            padding: 0 1.5rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .ticket-card {
+            background: white;
+            border-radius: 20px;
+            display: flex;
+            margin-bottom: 2rem;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            overflow: hidden;
+            border-left: 6px solid #1a6fb5;
+            animation: slideUp 0.6s ease forwards;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .view-pass-btn {
+            background: #1e293b;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .view-pass-btn:hover {
+            background: #334155;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .empty-tickets {
+            background: white;
+            padding: 80px 40px;
+            border-radius: 24px;
+            text-align: center;
+            border: 2px dashed #e2e8f0;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+        }
+
+        .empty-tickets i { 
+            font-size: 4rem; 
+            color: #cbd5e1; 
+            margin-bottom: 25px; 
+        }
+
+        @media print {
+            .pkg-select-btn,
+            .search-submit-btn,
+            button,
+            [class*="btn"],
+            .modal-close,
+            button[onclick*="print"],
+            button[onclick*="Cancel"] {
+                display: none !important;
+            }
+
+            body {
+                background: white !important;
+                color: black !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-globe"></i> Fly<span>Ticket</span>
+            </a>
+            <div id="mainNavLinks" class="nav-links"></div>
+        </div>
+    </nav>
+
+    <header class="profile-hero">
+        <div class="container">
+            <h1 id="welcomeMessage">Welcome, Traveler</h1>
+            <p style="color: #38bdf8; font-weight: 700; letter-spacing: 2px; font-size: 0.85rem; margin-top: 15px;">
+                My Bookings & Boarding Passes
+            </p>
+        </div>
+    </header>
+
+    <main class="tickets-wrapper">
+        <div id="ticketsList">
+            <div style="text-align: center; padding: 5rem;">
+                <i class="fa-solid fa-circle-notch fa-spin" style="font-size: 2.5rem; color: #1a6fb5;"></i>
+                <p style="margin-top: 20px; color: #64748b; font-weight: 600;">Syncing your flights...</p>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/profile.js"></script>
+</body>
+</html>

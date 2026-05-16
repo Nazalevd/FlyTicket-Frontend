@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlyTicket | Premium Sky Experience</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght=400;500;600;700&family=Montserrat:wght=700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        @media print {
+            .pkg-select-btn,
+            .search-submit-btn,
+            button,
+            [class*="btn"],
+            .modal-content button,
+            .close-modal,
+            [onclick*="print"],
+            [onclick*="Cancel"] {
+                display: none !important;
+            }
+
+            body {
+                background: white !important;
+                color: black !important;
+            }
+            
+            .modal, .modal-content {
+                position: absolute !important;
+                left: 0 !important;
+                top: 0 !important;
+                box-shadow: none !important;
+                border: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-globe"></i> Fly<span>Ticket</span>
+            </a>
+            <div id="mainNavLinks" class="nav-links"></div>
+        </div>
+    </nav>
+
+    <header class="hero-section">
+        <div class="video-container">
+            <video id="video1" muted playsinline class="hero-video active-video" autoplay loop>
+                <source src="videos/hero-video.mp4" type="video/mp4">
+            </video>
+            <video id="video2" muted playsinline class="hero-video" loop>
+                <source src="videos/hero-video.mp4" type="video/mp4">
+            </video>
+        </div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">The World Is <br><span>Your Gateway</span></h1>
+            <p class="hero-subtitle">Premium flight network connecting 81 cities with excellence.</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="search-widget-anchored">
+            
+            <div class="search-tabs">
+                <div class="tab active" id="flightTab" onclick="switchTab('flight')">
+                    <i class="fa-solid fa-plane"></i> Flight Ticket
+                </div>
+                <div class="tab" id="manageTab" onclick="switchTab('manage')">
+                    <i class="fa-solid fa-suitcase-rolling"></i> Manage Booking
+                </div>
+            </div>
+            
+            <form id="flightSearchForm" class="search-content" onsubmit="searchFlights(event)">
+                <div class="trip-type">
+                    <label><input type="radio" name="trip" value="roundtrip" checked> Round-trip</label>
+                    <label><input type="radio" name="trip" value="oneway"> One-way</label>
+                </div>
+
+                <div class="search-grid">
+                    <div class="input-box">
+                        <label class="field-label">From</label>
+                        <div class="input-field">
+                            <i class="fa-solid fa-plane-departure"></i>
+                            <select id="fromCity"></select>
+                        </div>
+                    </div>
+
+                    <div class="swap-btn-container" style="display: flex; justify-content: center; padding-bottom: 5px;">
+                        <div class="swap-btn" onclick="swapCities()" title="Swap Cities">
+                            <i class="fa-solid fa-right-left"></i>
+                        </div>
+                    </div>
+
+                    <div class="input-box">
+                        <label class="field-label">To</label>
+                        <div class="input-field">
+                            <i class="fa-solid fa-plane-arrival"></i>
+                            <select id="toCity"></select>
+                        </div>
+                    </div>
+
+                    <div class="input-box date-container" id="returnDateContainer">
+                        <label class="field-label" id="dateLabel">Departure - Return Dates</label>
+                        <div class="date-row" style="display: flex; gap: 8px;">
+                            <div class="input-field" style="flex: 1;">
+                                <i class="fa-solid fa-calendar-days"></i>
+                                <input type="date" id="departureDate">
+                            </div>
+                            <div class="input-field" id="returnDateField" style="flex: 1;">
+                                <i class="fa-solid fa-calendar-days"></i>
+                                <input type="date" id="returnDate">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="input-box passenger-selector-wrapper">
+                        <label class="field-label">Passengers</label>
+                        <div class="input-field custom-dropdown-trigger" onclick="togglePassengerMenu()" style="cursor: pointer;">
+                            <i class="fa-solid fa-user"></i>
+                            <span id="passengerSummary">1 passenger</span>
+                        </div>
+                        
+                        <div class="passenger-dropdown" id="passengerMenu">
+                            <div class="cabin-selection">
+                                <label class="cabin-option">
+                                    <input type="radio" name="cabin" value="Economy" checked>
+                                    <span>Economy</span>
+                                </label>
+                                <label class="cabin-option">
+                                    <input type="radio" name="cabin" value="Business">
+                                    <span>Business</span>
+                                </label>
+                            </div>
+                            
+                            <div class="passenger-counts">
+                                <div class="count-row">
+                                    <div class="p-info"><strong>Adult</strong><span>12+ years</span></div>
+                                    <div class="p-ctrl">
+                                        <button type="button" onclick="changeCount('adult', -1)">-</button>
+                                        <span id="count-adult">1</span>
+                                        <button type="button" onclick="changeCount('adult', 1)">+</button>
+                                    </div>
+                                </div>
+                                <div class="count-row">
+                                    <div class="p-info"><strong>Child</strong><span>2-12 years</span></div>
+                                    <div class="p-ctrl">
+                                        <button type="button" onclick="changeCount('child', -1)">-</button>
+                                        <span id="count-child">0</span>
+                                        <button type="button" onclick="changeCount('child', 1)">+</button>
+                                    </div>
+                                </div>
+                                <div class="count-row">
+                                    <div class="p-info"><strong>Student</strong><span>12-35 years</span></div>
+                                    <div class="p-ctrl">
+                                        <button type="button" onclick="changeCount('student', -1)">-</button>
+                                        <span id="count-student">0</span>
+                                        <button type="button" onclick="changeCount('student', 1)">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="button" class="btn-done" onclick="togglePassengerMenu()">OK</button>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="search-submit-btn">Search</button>
+                </div>
+            </form>
+
+            <form id="manageBookingForm" class="search-content" onsubmit="handleManageBooking(event)" style="display: none;">
+                <div class="search-grid" style="grid-template-columns: 2fr 2fr 1fr; align-items: end; gap: 20px;">
+                    <div class="input-box">
+                        <label class="field-label">PNR / Ticket Number</label>
+                        <div class="input-field">
+                            <i class="fa-solid fa-hashtag"></i>
+                            <input type="text" id="managePnr" placeholder="e.g. 64B2A1" required>
+                        </div>
+                    </div>
+                    <div class="input-box">
+                        <label class="field-label">Passenger Surname</label>
+                        <div class="input-field">
+                            <i class="fa-solid fa-user"></i>
+                            <input type="text" id="manageSurname" placeholder="Enter surname" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="search-submit-btn" style="height: 48px; margin-top: 0;">Find</button>
+                </div>
+            </form>
+
+        </div>
+
+        <section class="popular-routes">
+            <h2 class="section-title">Popular Destinations</h2>
+            <div class="routes-grid" id="popularRoutes"></div>
+        </section>
+
+        <div id="flightResults"></div>
+    </main>
+
+    <div id="authModal" class="modal" onclick="closeModalOnOutsideClick(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <span class="close-modal" onclick="closeAuthModal()" style="cursor: pointer; font-size: 1.5rem; color: #94a3b8; position: absolute; top: 15px; right: 20px;">&times;</span>
+            <div id="authContent">
+                <h2 id="modalTitle" class="modal-title">Sign In</h2>
+                <form id="loginForm"></form>
+            </div>
+        </div>
+    </div> 
+    
+    <script src="js/app.js"></script>
+    
+    <script>
+        function switchTab(type) {
+            const flightTab = document.getElementById('flightTab');
+            const manageTab = document.getElementById('manageTab');
+            const flightForm = document.getElementById('flightSearchForm');
+            const manageForm = document.getElementById('manageBookingForm');
+            const popularSection = document.querySelector('.popular-routes');
+
+            if (type === 'flight') {
+                if(flightTab) flightTab.classList.add('active');
+                if(manageTab) manageTab.classList.remove('active');
+                if(flightForm) flightForm.style.display = 'block';
+                if(manageForm) manageForm.style.display = 'none';
+                if(popularSection) popularSection.style.display = 'block';
+            } else {
+                if(manageTab) manageTab.classList.add('active');
+                if(flightTab) flightTab.classList.remove('active');
+                if(manageForm) manageForm.style.display = 'block';
+                if(flightForm) flightForm.style.display = 'none';
+                if(popularSection) popularSection.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>

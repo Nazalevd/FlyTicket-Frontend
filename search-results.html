@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlyTicket | Search Results</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="css/style.css"> 
+    <link rel="stylesheet" href="css/result-style.css"> 
+
+    <style>
+        .results-page-container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 20px;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .search-info-bar {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            border: 1px solid #e2e8f0;
+            margin-bottom: 25px;
+            text-align: left;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.01);
+        }
+
+        #displayRoute span {
+            text-transform: capitalize !important;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-globe"></i> Fly<span>Ticket</span>
+            </a>
+            <div id="mainNavLinks" class="nav-links">
+                <a href="index.html"><i class="fa-solid fa-house" style="font-size: 0.8rem; margin-right: 5px;"></i> Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="results-page-container">
+        <main class="results-main">
+            
+            <div class="search-info-bar">
+                <div id="displayRoute">
+                    <span style="font-size: 0.85rem; color: #1a6fb5; display: block; margin-bottom: 5px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase;">
+                        Select Outbound Flight
+                    </span>
+                    <span style="font-size: 1.5rem; font-weight: 800; color: #1e293b;">
+                        Loading Route...
+                    </span>
+                </div>
+            </div>
+            
+            <div id="flightResultsList"></div>
+            
+        </main>
+    </div>
+
+    <script src="js/results.js"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const user = JSON.parse(localStorage.getItem('currentUser'));
+            const navLinks = document.getElementById('mainNavLinks');
+            if (user && navLinks) {
+                navLinks.innerHTML = `
+                    <a href="index.html"><i class="fa-solid fa-plane-up"></i> New Search</a>
+                    <a href="profile.html">My Tickets</a>
+                `;
+            }
+        });
+    </script>
+</body>
+</html>

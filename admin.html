@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlyTicket | Admin Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/admin-style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Montserrat:wght@800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            box-sizing: border-box !important;
+        }
+    </style>
+</head>
+<body class="admin-body">
+
+    <aside class="admin-sidebar">
+        <div class="sidebar-logo">
+            <i class="fa-solid fa-plane-up"></i> Fly <span>Admin</span>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item active" onclick="showSection('dashboard')"><i class="fa-solid fa-table-columns"></i> Dashboard</a>
+            <a href="#" class="nav-item" onclick="showSection('flights')"><i class="fa-solid fa-plane"></i> Flights</a>
+            <a href="#" class="nav-item" onclick="showSection('bookings')"><i class="fa-solid fa-ticket"></i> Bookings</a>
+        </nav>
+        <div class="sidebar-footer">
+            <a href="javascript:void(0)" class="nav-item" onclick="handleLogout()">
+                <i class="fa-solid fa-right-from-bracket"></i> Sign Out
+            </a>
+        </div>
+    </aside>
+
+    <main class="admin-main">
+        <header class="admin-header">
+            <div class="header-title">
+                <h2 id="sectionTitle">System Overview</h2>
+                <p>Real-time data from FlyTicket network</p>
+            </div>
+            <div class="admin-welcome">Welcome back, <strong>Admin</strong></div>
+        </header>
+
+        <div id="dashboardSection" class="admin-content">
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px; margin-top: 10px;">
+                
+                <div class="analytics-card" style="background: white; padding: 35px; border-radius: 24px; box-shadow: 0 10px 30px rgba(30, 41, 59, 0.04); border: 1px solid #f1f5f9; display: flex; flex-direction: column; justify-content: space-between; min-height: 200px;">
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                        <div>
+                            <p style="margin: 0; color: #64748b; font-size: 1rem; font-weight: 600; letter-spacing: 0.5px;">Total Revenue</p>
+                            <h2 id="statRevenue" style="margin: 10px 0 0 0; font-size: 2.8rem; font-weight: 800; color: #0f172a; font-family: 'Montserrat', sans-serif;">₺0</h2>
+                        </div>
+                        <div style="background: #e6f1fb; color: #1a6fb5; width: 60px; height: 60px; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 1.8rem;"><i class="fa-solid fa-money-bill-wave"></i></div>
+                    </div>
+                    <div style="margin-top: 25px;">
+                        <div style="display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 8px;">
+                            <span style="color: #1a6fb5; font-weight: 700;"><i class="fa-solid fa-caret-up"></i> +12.4% <span style="color:#64748b; font-weight:500;">vs last month</span></span>
+                            <span style="color: #64748b; font-weight: 600;">Target: ₺50.000</span>
+                        </div>
+                        <div style="width: 100%; height: 8px; background: #f1f5f9; border-radius: 10px; overflow: hidden;">
+                            <div id="progressRevenue" style="width: 0%; height: 100%; background: #1a6fb5; border-radius: 10px; transition: width 1s ease-in-out;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="analytics-card" style="background: white; padding: 35px; border-radius: 24px; box-shadow: 0 10px 30px rgba(30, 41, 59, 0.04); border: 1px solid #f1f5f9; display: flex; flex-direction: column; justify-content: space-between; min-height: 200px;">
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                        <div>
+                            <p style="margin: 0; color: #64748b; font-size: 1rem; font-weight: 600; letter-spacing: 0.5px;">Tickets Sold</p>
+                            <h2 id="statTickets" style="margin: 10px 0 0 0; font-size: 2.8rem; font-weight: 800; color: #0f172a; font-family: 'Montserrat', sans-serif;">0</h2>
+                        </div>
+                        <div style="background: #e6f1fb; color: #1a6fb5; width: 60px; height: 60px; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 1.8rem;"><i class="fa-solid fa-ticket"></i></div>
+                    </div>
+                    <div style="margin-top: 25px;">
+                        <div style="display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 8px;">
+                            <span style="color: #1a6fb5; font-weight: 700;"><i class="fa-solid fa-caret-up"></i> +8.2% <span style="color:#64748b; font-weight:500;">this week</span></span>
+                            <span style="color: #64748b; font-weight: 600;">Target: 20 Tickets</span>
+                        </div>
+                        <div style="width: 100%; height: 8px; background: #f1f5f9; border-radius: 10px; overflow: hidden;">
+                            <div id="progressTickets" style="width: 0%; height: 100%; background: #1a6fb5; border-radius: 10px; transition: width 1s ease-in-out;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="analytics-card" style="background: white; padding: 35px; border-radius: 24px; box-shadow: 0 10px 30px rgba(30, 41, 59, 0.04); border: 1px solid #f1f5f9; display: flex; flex-direction: column; justify-content: space-between; min-height: 200px;">
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                        <div>
+                            <p style="margin: 0; color: #64748b; font-size: 1rem; font-weight: 600; letter-spacing: 0.5px;">Active Flights</p>
+                            <h2 id="statFlights" style="margin: 10px 0 0 0; font-size: 2.8rem; font-weight: 800; color: #0f172a; font-family: 'Montserrat', sans-serif;">0</h2>
+                        </div>
+                        <div style="background: #fef3c7; color: #d97706; width: 60px; height: 60px; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 1.8rem;"><i class="fa-solid fa-plane"></i></div>
+                    </div>
+                    <div style="margin-top: 25px;">
+                        <div style="display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 8px;">
+                            <span style="color: #d97706; font-weight: 700;"><i class="fa-solid fa-tower-cell"></i> Network Status: <span>Live</span></span>
+                            <span style="color: #64748b; font-weight: 600;">Active / Total Route</span>
+                        </div>
+                        <div style="width: 100%; height: 8px; background: #f1f5f9; border-radius: 10px; overflow: hidden;">
+                            <div id="progressFlights" style="width: 100%; height: 100%; background: #d97706; border-radius: 10px;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="analytics-card" style="background: white; padding: 35px; border-radius: 24px; box-shadow: 0 10px 30px rgba(30, 41, 59, 0.04); border: 1px solid #f1f5f9; display: flex; flex-direction: column; justify-content: space-between; min-height: 200px;">
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                        <div>
+                            <p style="margin: 0; color: #64748b; font-size: 1rem; font-weight: 600; letter-spacing: 0.5px;">Registered Users</p>
+                            <h2 id="statUsers" style="margin: 10px 0 0 0; font-size: 2.8rem; font-weight: 800; color: #0f172a; font-family: 'Montserrat', sans-serif;">0</h2>
+                        </div>
+                        <div style="background: #e6f1fb; color: #1a6fb5; width: 60px; height: 60px; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 1.8rem;"><i class="fa-solid fa-users"></i></div>
+                    </div>
+                    <div style="margin-top: 25px;">
+                        <div style="display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 8px;">
+                            <span style="color: #64748b; font-weight: 700;"><i class="fa-solid fa-user-shield"></i> Admin Excluded</span>
+                            <span style="color: #64748b; font-weight: 600;">System Growth</span>
+                        </div>
+                        <div style="width: 100%; height: 8px; background: #f1f5f9; border-radius: 10px; overflow: hidden;">
+                            <div id="progressUsers" style="width: 100%; height: 100%; background: #1a6fb5; border-radius: 10px;"></div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div> <section id="flightsSection" class="admin-content" style="display:none;">
+            <div class="panel-box">
+                <div class="panel-header-flex" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
+                    <div class="flight-tabs" style="display: flex; gap: 10px;">
+                        <button class="tab-btn active" onclick="switchFlightTab('active')">Active Flights</button>
+                        <button class="tab-btn" onclick="switchFlightTab('past')">Past Flights</button>
+                        <button class="tab-btn" onclick="switchFlightTab('deleted')">Trashed Flights</button>
+                    </div>
+                    <button class="btn-add" onclick="openFlightModal()">+ Add New Flight</button>
+                </div>
+
+                <div class="filter-bar" style="margin-bottom: 20px; display: flex; gap: 10px;">
+                    <input type="text" id="adminSearchRoute" placeholder="Search by city (e.g. Istanbul)..." class="admin-input" oninput="filterFlights()" style="margin:0; flex:1;">
+                    <select id="adminFilterPlane" class="admin-input" onchange="filterFlights()" style="margin:0; width:220px;">
+                        <option value="all">All Aircrafts</option>
+                        <option value="Boeing 737">Boeing 737</option>
+                        <option value="Airbus A320">Airbus A320</option>
+                        <option value="Bombardier CRJ">Bombardier CRJ</option>
+                    </select>
+                </div>
+
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Route</th>
+                            <th>Departure / Arrival</th>
+                            <th>Plane & Capacity</th>
+                            <th>Price (Eco / Bus)</th>
+                            <th style="text-align: right; padding-right: 25px;">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="activeFlightsList"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="bookingsSection" class="admin-content" style="display:none;">
+            <div class="panel-box">
+                <div class="panel-header" style="margin-bottom: 20px;">
+                    <h3 style="font-family:'Montserrat',sans-serif; font-weight:800; color:#0f172a; margin:0;">All Ticket Bookings</h3>
+                </div>
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Passenger</th>
+                            <th>Flight Route</th>
+                            <th>Class Type</th>
+                            <th>Price Paid</th>
+                            <th>Booking Date</th>
+                            <th style="text-align: right; padding-right: 20px;">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="allBookingsTableBody"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <div id="flightModal" class="modal" style="display: none; align-items: center; justify-content: center; z-index: 99999;">
+        <div class="modal-content admin-modal" style="position: relative; animation: fadeIn 0.3s ease;">
+            <span class="close-modal" onclick="closeFlightModal()" style="position: absolute; top: 15px; right: 20px; font-size: 24px; cursor: pointer; color: #94a3b8;">&times;</span>
+            <h2 class="modal-title" style="font-family:'Montserrat',sans-serif; font-weight:800; margin-bottom: 20px; color:#0f172a;">Create New Flight</h2>
+            
+            <form id="flightForm" onsubmit="handleFlightSubmit(event)">
+                <div class="input-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <div class="input-group">
+                        <label style="display:block; font-size:0.75rem; font-weight:700; margin-bottom:6px; color:#64748b; text-transform:uppercase;">From (Origin)</label>
+                        <select id="fFromCity" class="admin-input" required style="width:100%; padding:10px; border-radius:8px; border:1px solid #e2e8f0;"></select>
+                    </div>
+                    <div class="input-group">
+                        <label style="display:block; font-size:0.75rem; font-weight:700; margin-bottom:6px; color:#64748b; text-transform:uppercase;">To (Destination)</label>
+                        <select id="fToCity" class="admin-input" required style="width:100%; padding:10px; border-radius:8px; border:1px solid #e2e8f0;"></select>
+                    </div>
+                    <div class="input-group">
+                        <label style="display:block; font-size:0.75rem; font-weight:700; margin-bottom:6px; color:#64748b; text-transform:uppercase;">Departure Time</label>
+                        <input type="datetime-local" id="fDeparture" class="admin-input" required style="width:100%; padding:10px; border-radius:8px; border:1px solid #e2e8f0;">
+                    </div>
+                    <div class="input-group">
+                        <label style="display:block; font-size:0.75rem; font-weight:700; margin-bottom:6px; color:#64748b; text-transform:uppercase;">Arrival Time</label>
+                        <input type="datetime-local" id="fArrival" class="admin-input" required style="width:100%; padding:10px; border-radius:8px; border:1px solid #e2e8f0;">
+                    </div>
+                    <div class="input-group">
+                        <label style="display:block; font-size:0.75rem; font-weight:700; margin-bottom:6px; color:#64748b; text-transform:uppercase;">Economy Price (₺)</label>
+                        <input type="number" id="fPriceEco" class="admin-input" placeholder="e.g. 1200" required style="width:100%; padding:10px; border-radius:8px; border:1px solid #e2e8f0;">
+                    </div>
+                    <div class="input-group">
+                        <label style="display:block; font-size:0.75rem; font-weight:700; margin-bottom:6px; color:#64748b; text-transform:uppercase;">Business Price (₺)</label>
+                        <input type="number" id="fPriceBus" class="admin-input" placeholder="e.g. 2400" required style="width:100%; padding:10px; border-radius:8px; border:1px solid #e2e8f0;">
+                    </div>
+                    <div class="input-group" style="grid-column: span 2;">
+                        <label style="display:block; font-size:0.75rem; font-weight:700; margin-bottom:6px; color:#64748b; text-transform:uppercase;">Plane Model & Capacity Reference</label>
+                        <select id="fPlaneModel" class="admin-input" style="width:100%; padding:10px; border-radius:8px; border:1px solid #e2e8f0;">
+                            <option value="Boeing 737">Boeing 737 (140 Eco / 20 Bus)</option>
+                            <option value="Airbus A320">Airbus A320 (105 Eco / 15 Bus)</option>
+                            <option value="Bombardier CRJ">Bombardier CRJ (44 Eco / 6 Bus)</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" class="btn-save-flight" style="width:100%; margin-top:25px; padding:14px; background:#1a6fb5; color:white; border:none; border-radius:10px; font-weight:700; cursor:pointer; font-size:0.95rem; transition:0.2s;">Save Flight Data</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/admin.js"></script>
+</body>
+</html>

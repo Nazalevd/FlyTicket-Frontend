@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlyAdmin | Login</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Montserrat:wght@800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="css/style.css">
+    
+    <style>
+        * {
+            box-sizing: border-box !important;
+        }
+        
+        body { 
+            background: #0f172a !important;
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            height: 100vh; 
+            margin: 0; 
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .login-card { 
+            background: white; 
+            padding: 3rem; 
+            border-radius: 24px; 
+            width: 420px; 
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25); 
+            text-align: center; 
+        }
+        
+        .login-card h2 { 
+            font-family: 'Montserrat', sans-serif; 
+            margin: 0 0 0.5rem 0; 
+            color: #0f172a; 
+            font-weight: 800;
+        }
+        
+        .login-card p { 
+            color: #64748b; 
+            font-size: 0.9rem; 
+            margin-bottom: 2rem; 
+            margin-top: 0;
+        }
+        
+        .input-group { 
+            text-align: left; 
+            margin-bottom: 1.5rem; 
+        }
+        
+        .input-group label { 
+            display: block; 
+            font-size: 0.75rem; 
+            font-weight: 700; 
+            color: #0f172a; 
+            text-transform: uppercase; 
+            margin-bottom: 8px; 
+            letter-spacing: 1px; 
+        }
+        
+        .input-group input { 
+            width: 100%; 
+            padding: 12px 15px; 
+            border: 1px solid #e2e8f0; 
+            border-radius: 10px; 
+            font-family: 'Inter', sans-serif; 
+            font-size: 0.95rem; 
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        
+        .input-group input:focus {
+            border-color: #1a6fb5;
+        }
+        
+        .btn-login { 
+            width: 100%; 
+            padding: 14px; 
+            background: #1a6fb5;
+            color: white; 
+            border: none; 
+            border-radius: 12px; 
+            font-weight: 800; 
+            cursor: pointer; 
+            transition: 0.3s; 
+            margin-top: 1rem; 
+            font-family: 'Inter', sans-serif;
+            letter-spacing: 0.5px;
+        }
+        
+        .btn-login:hover { 
+            background: #155a94; 
+            transform: translateY(-2px); 
+            box-shadow: 0 4px 12px rgba(26,111,181,0.2);
+        }
+
+        @keyframes slideInToast {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-card">
+        <div style="font-size: 2.5rem; color: #1a6fb5; margin-bottom: 1rem;">
+            <i class="fa-solid fa-lock"></i>
+        </div>
+        <h2>FlyAdmin Access</h2>
+        <p>Enter your credentials to access the secure control panel.</p>
+
+        <form onsubmit="handleFinalAuth(event, 'admin')">
+            <div class="input-group">
+                <label>Admin Email</label>
+                <input type="email" id="aEmail" placeholder="admin@flyticket.com" required>
+            </div>
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" id="aPass" placeholder="••••••••" required>
+            </div>
+            <button type="submit" class="btn-login">ACCESS DASHBOARD</button>
+        </form>
+        
+        <a href="index.html" style="display: block; margin-top: 25px; color: #64748b; font-size: 0.85rem; text-decoration: none; font-weight: 600; transition: 0.2s;" onmouseover="this.style.color='#1a6fb5'" onmouseout="this.style.color='#64748b'">
+            <i class="fa-solid fa-arrow-left"></i> Back to Homepage
+        </a>
+    </div>
+
+    <script src="js/auth.js"></script>
+</body>
+</html>
